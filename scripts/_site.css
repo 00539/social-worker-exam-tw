@@ -1,0 +1,18 @@
+/* 詳解／必背法條／猜題 */
+details.dt{margin-top:10px;border:1px solid #d9d4c8;border-radius:var(--r);background:#fff}
+details.dt>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--accent);font-size:14px}
+details.dt .dtb{padding:2px 16px 14px;font-size:14.5px;line-height:1.9}
+details.dt .kp{font-weight:700;margin:6px 0}
+details.dt .dopt{margin:6px 0;padding:6px 10px;border-radius:6px;background:#f6f4ee}
+details.dt .dopt.right{background:#e7f1e6}
+details.dt .tipb{margin-top:8px;padding:7px 10px;border-left:3px solid #c9a227;background:#fbf6e4}
+.mm-art{border:1px solid #d9d4c8;border-radius:var(--r);padding:12px 15px;background:#fff}
+.mm-art h4{margin:0 0 4px;font-size:16px}
+.mm-art .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-left:6px}
+.mm-art .mem{margin-top:6px;padding:6px 10px;border-left:3px solid #c9a227;background:#fbf6e4;font-size:14px}
+.mm-art .trap{margin-top:6px;padding:6px 10px;border-left:3px solid #b3402a;background:#fbeae6;font-size:14px}
+.fc-topic{border:1px solid #d9d4c8;border-radius:var(--r);padding:12px 15px;background:#fff}
+.fc-topic h4{margin:0 0 4px;font-size:16px}
+.lv{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-left:6px;font-weight:700}
+.lv.h{background:#f4d9d3;color:#8d2c1a}.lv.m{background:#f6ecc6;color:#7a5b00}.lv.l{background:#e4e8ec;color:#456}
+.fc-topic ul,.mm-art ul{margin:4px 0 4px 1.2em;padding:0}

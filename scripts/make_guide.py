@@ -274,6 +274,7 @@ note_box([
     '新增自編模擬試題 %d 題：依 111–115 年出題趨勢、時事、新法與個人錯題出題（第七章）' % len(MOCK),
     '讀書時程改為「第一輪限期刷完」的算法，依剩餘天數重排（第五章）',
     '法規數字速記表更正一處條號：特殊境遇家庭扶助條例的傷病醫療補助為第 9 條',
+    '新增必背法條與記憶法（第十章）、116 年猜題（第十一章）；線上刷題本 111–115 年測驗題另附逐選項詳解',
 ], title='本版更新重點')
 
 h2('目錄')
@@ -287,6 +288,8 @@ table(['章', '標題', '重點'],
        ['七', '線上刷題本怎麼用', '各功能的使用時機、模擬試題'],
        ['八', '學者與理論', '依十年出題次數排列'],
        ['九', '時事與政策動態', '近兩年修法與政策'],
+       ['十', '必背法條與記憶法', '24 部法規逐條重點、口訣與陷阱'],
+       ['十一', '116 年猜題', '各科高機率考點與可能申論題'],
        ['附', '資料來源與說明', '']],
       widths=[1.4, 7.0, 7.0])
 
@@ -698,6 +701,61 @@ for n in _db['news']:
     para(n['summary'], after=2)
     para('考試連結：' + n['angle'], after=2)
     para('來源：' + n['src'] + '　' + n['url'], after=10)
+
+doc.add_page_break()
+# ══ 十、必背法條與記憶法 ═════════════════
+_ST = {'memo': [], 'forecast': []}
+for _f in sorted(_glob.glob(os.path.join(_HERE, 'memo', 'm*.json'))):
+    _ST['memo'].extend(_jj.load(open(_f, encoding='utf-8')))
+for _f in sorted(_glob.glob(os.path.join(_HERE, 'forecast', 'f*.json'))):
+    _ST['forecast'].append(_jj.load(open(_f, encoding='utf-8')))
+for _g in _ST['memo']:
+    if _g['law'] == '長期照顧服務機構法':
+        _g['law'] = '長期照顧服務機構法人條例'
+h1('十、必背法條與記憶法')
+para('下列 %d 部法規依 106–115 年題庫的出題頻率整理。內容為 AI 整理，條文與數字請以全國法規資料庫現行版本為準，僅供參考，不負法律責任。' % len(_ST['memo']), after=8)
+h2('怎麼背')
+for _t, _d in [('數字配口訣', '把天數、年齡、人數、比例編成短句，同一組數字放一起背。'),
+               ('對照表背', '相似的兩個制度放在一起比：誰通報、幾小時、誰決定、誰負擔。'),
+               ('先背架構再背細節', '每部法規先記章節順序與一句話主旨，再掛上條號。'),
+               ('錯誤選項反推', '把題庫真正出現過的錯誤寫法背起來，遇到類似選項就警覺。'),
+               ('間隔複習', '當天背完，隔 1、3、7 天各看一次，再到刷題本測自己。'),
+               ('蓋住默寫', '每天挑 5 條蓋住內容默寫條號與重點。')]:
+    bullet(_t + '：' + _d)
+for _g in _ST['memo']:
+    h2(_g['law'] + '（' + (_g.get('amended') or '') + '）')
+    para('考什麼：' + _g['overview'], after=3)
+    if _g.get('mem_law'):
+        para('整部怎麼記：' + _g['mem_law'], after=4)
+    table(['條號', '重點', '怎麼記／常見陷阱', '考過'],
+          [[it['art'] + '\n' + it['title'], it['content'],
+            it['mem'] + ('\n陷阱：' + it['trap'] if it.get('trap') else ''),
+            str(it.get('tested') or 0) + ' 題'] for it in _g['items']],
+          widths=[2.6, 6.0, 6.2, 1.4])
+
+doc.add_page_break()
+# ══ 十一、116 年猜題 ═════════════════════
+h1('十一、116 年猜題')
+para('依 106–115 年題數、出現頻率、申論輪替與近期時事推測。這是資料分析，不是內部消息，也不保證會考；請當成複習優先順序參考，僅供參考，不負法律責任。', after=8)
+for _f in _ST['forecast']:
+    h2(_f['subject'])
+    if _f.get('note'):
+        para(_f['note'], after=4)
+    table(['考點', '機率', '為什麼', '重點與可能考法'],
+          [[t['name'], t['level'], t['reason'],
+            '；'.join(t.get('points', [])) + '\n' + (t.get('how') or '')] for t in _f['topics']],
+          widths=[2.6, 1.2, 5.4, 7.0])
+    para('可能的申論題', bold=True, after=2)
+    for e in _f['essays']:
+        para(e['title'] + '（把握度：' + str(e.get('confidence', '')) + '）', bold=True, after=1)
+        para(e['question'], after=1)
+        para('為什麼猜：' + e['why'], after=1)
+        para('擬答架構：' + '；'.join(e['outline']), after=1)
+        para('關鍵字：' + '、'.join(e['keywords']), after=6)
+    if _f.get('watch'):
+        para('冷門但值得留意', bold=True, after=2)
+        for w in _f['watch']:
+            bullet(w['name'] + '：' + w['why'])
 
 doc.add_page_break()
 h1('資料來源與說明')
